@@ -43,7 +43,7 @@ function wireWaitlist(f, msgId, btnId, onDone){
           track("sign_up", { method: "tester_waitlist" });
           btn.disabled = false;
           var more = document.getElementById("wl-more");
-          if (more && res.j.id) { f.hidden = true; onDone(more); more.hidden = false; more.dataset.id = res.j.id; more.dataset.email = d.email; more.scrollIntoView({ block: "center" }); f.reset(); return; }
+          if (more && res.j.id) { f.hidden = true; onDone(more); more.hidden = false; more.dataset.id = res.j.id; more.dataset.email = d.email; more.scrollIntoView({ block: "start" }); f.reset(); return; }
           f.reset(); say("Thank you! Watch your email for your setup link."); return;
         }
         btn.disabled = false;

@@ -26,6 +26,34 @@ const sendAlert = (env, waitUntil, subject, text, replyTo) => {
   }).then(async r => { if (!r.ok) console.log('waitlist email failed', r.status, await r.text()); })
     .catch(e => console.log('waitlist email failed', String(e))));
 };
+// A short, warm note to the family the moment they sign up, so the page never promises an email that does not come.
+// Sent only for a brand-new address (a repeat sign-up is just an update). It sends no setup link: Darwin sets each family up
+// by hand and writes again. Uses the same RESEND_API_KEY; sends from hello@ (the domain is verified in Resend).
+const sendWelcome = (env, waitUntil, name, email) => {
+  if (!env.RESEND_API_KEY) return;
+  const first = name.split(/\s+/)[0].replace(/[\r\n]/g, ' ');
+  const text = `Hello ${first},
+
+Thank you for your interest in My Domestic Church. I'm glad you're here.
+
+The My Domestic Church app is a calm home with the Faith woven in: the family's schedule, school and chores, together with the Bible, the liturgical season, feast days and your family's prayers, in one quiet place.
+
+I set each family up by hand, so I will write to you again personally with the link to your family's site, usually within a day or two. There is nothing you need to do until then.
+
+If you'd like to tell me anything in the meantime, a question or how your days go, just reply to this email. It comes straight to me.
+
+God bless your home,
+Darwin
+My Domestic Church
+https://mydomesticchurch.org
+`;
+  waitUntil(fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: `Darwin <${env.WELCOME_FROM || 'hello@mydomesticchurch.org'}>`, to: [email], reply_to: 'hello@mydomesticchurch.org', subject: 'Welcome to My Domestic Church', text }),
+  }).then(async r => { if (!r.ok) console.log('welcome email failed', r.status, await r.text()); })
+    .catch(e => console.log('welcome email failed', String(e))));
+};
 const INTRO_QUESTIONS = [
   ['organize', 'How they keep things organized today'],
   ['working', "What's working well that they'd hate to lose"],
@@ -67,6 +95,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // on this Pages project.
   sendAlert(env, waitUntil, `New tester family: ${name.replace(/[\r\n]/g, ' ')}`,
     `A new family joined the tester waitlist.\n\nName: ${name}\nEmail: ${email}\nWho's at home: ${kids || '(nothing written)'}\nSchool day: ${schoolDay || '(nothing written)'}\n\nWhat they hope for:\n${hopes || '(nothing written)'}\n\nReply to this email to write to them.\n`, email);
+  sendWelcome(env, waitUntil, name, email);
   return json({ ok: true, id: newRow && newRow.id });
 }
 
