@@ -38,3 +38,10 @@
   .menu-panel .hbtn{display:block}
   .menu-panel{width:min(270px,calc(100vw - 32px))}
 }
+
+/* social links in footer */
+footer .social{display:flex;justify-content:center;gap:16px;margin:0 0 14px}
+footer .social a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;color:#D8D1BF;opacity:.8;transition:opacity .15s,color .15s}
+footer .social a:hover,footer .social a:focus-visible{opacity:1;color:var(--wheat)}
+footer .social svg{width:22px;height:22px;fill:currentColor}
+footer .wrap .social{margin:0;width:auto}
