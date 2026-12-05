@@ -158,3 +158,4 @@ figure{margin:0}figcaption{font-family:var(--serif);font-style:italic;color:var(
 .wl:has(.wl-three){max-width:560px}
 .wl-opt .wl-row.wl-three{grid-template-columns:1fr}
 #quick{scroll-margin-top:70px}
+.wl-hint{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}

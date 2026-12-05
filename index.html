@@ -17,7 +17,7 @@
 <meta name="description" content="A private family site for Catholic homeschool families. School, chores and meals beside the Bible, the liturgical season, feast days and prayer.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="My Domestic Church"><meta property="og:title" content="My Domestic Church: a calm home with the Faith woven in"><meta property="og:description" content="A private family site for Catholic homeschool families. School, chores and meals beside the Bible, the liturgical season, feast days and prayer."><meta property="og:url" content="https://mydomesticchurch.org/"><meta property="og:image" content="https://mydomesticchurch.org/logo/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2F3D2B">
-<link rel="stylesheet" href="/home.css?v=18"><link rel="stylesheet" href="/header.css?v=3"></head><body>
+<link rel="stylesheet" href="/home.css?v=19"><link rel="stylesheet" href="/header.css?v=3"></head><body>
 <div class="top"><div class="wrap">
  <a class="logo" href="/"><img src="/logo/crest-shield.svg" alt="">My Domestic Church</a>
  <nav class="mnav" aria-label="Main">
@@ -48,10 +48,19 @@
     <label for="ql-name">Your name<input id="ql-name" name="name" autocomplete="name" required maxlength="100"></label>
     <label for="ql-email">Email<input id="ql-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
    </div>
+   <details class="wl-opt"><summary>Tell me about your family <span>(optional)</span></summary>
+  <p class="wl-note">Three short questions to give me a starting point. I'll follow up with a personal email to learn a little more about your family.</p>
+  <div class="wl-row wl-three">
+   <label for="ql-kids">Who's at home? <span class="wl-hint">First names help me make each person's sign-in.</span><textarea id="ql-kids" name="kids" rows="3" maxlength="300" placeholder="For example: Mom, Dad, Clare 12, Joseph 9, Anne 5"></textarea></label>
+   <label for="ql-day">Do you homeschool? If so, what's a normal day like?<textarea id="ql-day" name="school_day" rows="3" maxlength="500" placeholder="For example: Yes, we start at 9 and finish by 2. Or: No, the kids go to school."></textarea></label>
+   <label for="ql-hopes">What one thing would help most?<textarea id="ql-hopes" name="hopes" rows="3" maxlength="1500" placeholder="For example: keeping school on track, chores, prayer time"></textarea></label>
+  </div>
+  </details>
    <label class="wl-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
    <button class="btn" type="submit" id="ql-send">Start your free 30 days</button>
    <p class="wl-msg" id="ql-msg" role="status"></p>
    <p class="wl-fine">I'll only use your email to write to you about your setup. Never shared, never sold.</p>
+  <p class="wl-fine">I'll make your family's address from your last name, like smith.mydomesticchurch.org. Want something different? Just say so when I write.</p>
   </form>
  </div>
 </div></section>
@@ -145,33 +154,22 @@
    <label for="wl-email">Email<input id="wl-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
   </div>
   <details class="wl-opt"><summary>Tell me about your family <span>(optional)</span></summary>
-  <p class="wl-note">Three short questions. Your answers help me set up the app well for your family before you start.</p>
+  <p class="wl-note">Three short questions to give me a starting point. I'll follow up with a personal email to learn a little more about your family.</p>
   <div class="wl-row wl-three">
-   <label for="wl-hopes">What would help most?<textarea id="wl-hopes" name="hopes" rows="3" maxlength="1500" placeholder="For example: keeping school on track, chores, prayer time"></textarea></label>
-   <label for="wl-kids">Who's at home?<textarea id="wl-kids" name="kids" rows="3" maxlength="300" placeholder="For example: Mom, Dad, kids 12 (7th grade), 9 (4th), 5"></textarea></label>
-   <label for="wl-day">A normal school day<textarea id="wl-day" name="school_day" rows="3" maxlength="500" placeholder="For example: start at 9, done by 2, math takes longest"></textarea></label>
+   <label for="wl-kids">Who's at home? <span class="wl-hint">First names help me make each person's sign-in.</span><textarea id="wl-kids" name="kids" rows="3" maxlength="300" placeholder="For example: Mom, Dad, Clare 12, Joseph 9, Anne 5"></textarea></label>
+   <label for="wl-day">Do you homeschool? If so, what's a normal day like?<textarea id="wl-day" name="school_day" rows="3" maxlength="500" placeholder="For example: Yes, we start at 9 and finish by 2. Or: No, the kids go to school."></textarea></label>
+   <label for="wl-hopes">What one thing would help most?<textarea id="wl-hopes" name="hopes" rows="3" maxlength="1500" placeholder="For example: keeping school on track, chores, prayer time"></textarea></label>
   </div>
   </details>
   <label class="wl-hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
   <button class="btn" type="submit" id="wl-send">Start your free 30 days</button>
   <p class="wl-msg" id="wl-msg" role="status"></p>
   <p class="wl-fine">I'll only use your email to write to you about your setup. Never shared, never sold.</p>
- </form>
- <form class="wl" id="wl-more" hidden novalidate>
-  <h3 class="wl-thanks">Thank you! I'll email you your setup link personally, usually within a day.</h3>
-  <p class="wl-note">One more thing, if you have a minute. A few answers now mean I can set the app up around the way your family already works. Skip any you like, or all of them.</p>
-  <label for="wm-organize">How do you keep things organized today? A planner, the fridge, an app, memory, sticky notes?<textarea id="wm-organize" name="organize" rows="2" maxlength="600"></textarea></label>
-  <label for="wm-working">What's working well that you'd hate to lose?<textarea id="wm-working" name="working" rows="2" maxlength="600"></textarea></label>
-  <label for="wm-frustrating">What's the most frustrating part of a normal week?<textarea id="wm-frustrating" name="frustrating" rows="2" maxlength="600"></textarea></label>
-  <label for="wm-easier">If one thing got easier, what would it be?<textarea id="wm-easier" name="easier" rows="2" maxlength="600"></textarea></label>
-  <label for="wm-devices">Who will use the app, and on what? Your phone, a computer, the kids' own tablets or phones?<textarea id="wm-devices" name="devices" rows="2" maxlength="600"></textarea></label>
-  <button class="btn" type="submit" id="wm-send">Send my answers</button>
-  <button class="wl-skip" type="button" id="wm-skip">No thanks, I'm done</button>
-  <p class="wl-msg" id="wm-msg" role="status"></p>
+  <p class="wl-fine">I'll make your family's address from your last name, like smith.mydomesticchurch.org. Want something different? Just say so when I write.</p>
  </form>
  <p class="wl-small">Questions first? <a data-mail href="#">Write to Darwin</a>.</p>
 </div></div>
 
 <footer><div class="wrap"><nav class="fnav"><a href="/">Home</a><a href="/features">Features</a><a href="/screens">Screens &amp; family life</a><a href="/our-story">Our story</a><a href="/blog">Blog</a><a href="/help">Help</a><a href="/privacy">Privacy</a></nav><span class="social"><a href="https://www.facebook.com/mydomesticchurch" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg></a><a href="https://www.instagram.com/mydomesticchurchapp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="16.8" cy="7.3" r="1.1"/></svg></a></span><span>&copy; My Domestic Church &middot; mydomesticchurch.org</span><em>Ad majorem Dei gloriam</em></div></footer>
-<script src="/site.js?v=13"></script>
+<script src="/site.js?v=14"></script>
 </body></html>

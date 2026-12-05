@@ -66,7 +66,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   // Email to Darwin for each new sign-up, sent through Resend. Needs the secret RESEND_API_KEY
   // on this Pages project.
   sendAlert(env, waitUntil, `New tester family: ${name.replace(/[\r\n]/g, ' ')}`,
-    `A new family joined the tester waitlist.\n\nName: ${name}\nEmail: ${email}\nWho's at home: ${kids || '(nothing written)'}\nSchool day: ${schoolDay || '(nothing written)'}\n\nWhat they hope for:\n${hopes || '(nothing written)'}\n\nReply to this email to write to them.\n`, email);
+    `A new family joined the tester waitlist.\n\nName: ${name}\nEmail: ${email}\nWho's at home: ${kids || '(nothing written)'}\nHomeschool / normal day: ${schoolDay || '(nothing written)'}\n\nOne thing that would help most:\n${hopes || '(nothing written)'}\n\nReply to this email to write to them.\n`, email);
   return json({ ok: true, id: newRow && newRow.id });
 }
 
