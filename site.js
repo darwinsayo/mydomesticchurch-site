@@ -25,7 +25,7 @@ document.addEventListener("click", function(e){
   track("waitlist_click", { link_location: where });
 });
 /* Waitlist forms (the short box under the top of the page, and the full one at the bottom): both send to /api/waitlist and say thank you in place. */
-function wireWaitlist(f, msgId, btnId, onDone){
+function wireWaitlist(f, msgId, btnId){
   if (!f) return;
   var msg = document.getElementById(msgId), btn = document.getElementById(btnId), opened = Date.now();
   function say(t, bad){ msg.textContent = t; msg.className = "wl-msg" + (bad ? " err" : ""); }
@@ -42,9 +42,7 @@ function wireWaitlist(f, msgId, btnId, onDone){
         if (res.ok) {
           track("sign_up", { method: "tester_waitlist" });
           btn.disabled = false;
-          var more = document.getElementById("wl-more");
-          if (more && res.j.id) { f.hidden = true; onDone(more); more.hidden = false; more.dataset.id = res.j.id; more.dataset.email = d.email; more.scrollIntoView({ block: "start" }); f.reset(); return; }
-          f.reset(); say("Thank you! Watch your email for your setup link."); return;
+          f.innerHTML = '<h3 class="wl-thanks">Thank you! I\'ll email you your setup link personally, usually within a day.</h3>'; f.scrollIntoView({ block: "center" }); return;
         }
         btn.disabled = false;
         say(res.j.error || ("Sorry, that didn't go through. Please write to " + SITE.email + " instead."), true);
@@ -52,22 +50,5 @@ function wireWaitlist(f, msgId, btnId, onDone){
       .catch(function(){ btn.disabled = false; say("Sorry, that didn't go through. Check your connection, or write to " + SITE.email + ".", true); });
   });
 }
-wireWaitlist(document.getElementById("wl-form"), "wl-msg", "wl-send", function(){});
-/* From the short box, the optional extra questions open right underneath it. */
-wireWaitlist(document.getElementById("wl-quick"), "ql-msg", "ql-send", function(more){ document.getElementById("wl-quick").parentNode.appendChild(more); });
-/* After sign-up: optional "a few more questions", saved on the same waitlist row. */
-(function(){
-  var m = document.getElementById("wl-more"); if (!m) return;
-  var msg = document.getElementById("wm-msg"), btn = document.getElementById("wm-send");
-  function done(t){ m.innerHTML = '<h3 class="wl-thanks">' + t + '</h3><p class="wl-note" style="text-align:center">Watch your email for your setup link.</p>'; }
-  document.getElementById("wm-skip").addEventListener("click", function(){ done("Thank you! Watch your email for your setup link."); });
-  m.addEventListener("submit", function(e){
-    e.preventDefault();
-    var a = {}; Array.prototype.forEach.call(m.elements, function(el){ if (el.tagName === "TEXTAREA" && el.value.trim()) a[el.name] = el.value.trim(); });
-    if (!Object.keys(a).length) { done("Thank you! Watch your email for your setup link."); return; }
-    btn.disabled = true; msg.textContent = "Sending..."; msg.className = "wl-msg";
-    fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ more: true, id: m.dataset.id, email: m.dataset.email, answers: a }) })
-      .then(function(r){ if (!r.ok) throw 0; done("Thank you, that helps a lot."); })
-      .catch(function(){ btn.disabled = false; msg.textContent = "Sorry, that didn't go through. You can skip it and I'll ask by email."; msg.className = "wl-msg err"; });
-  });
-})();
+wireWaitlist(document.getElementById("wl-form"), "wl-msg", "wl-send");
+wireWaitlist(document.getElementById("wl-quick"), "ql-msg", "ql-send");
