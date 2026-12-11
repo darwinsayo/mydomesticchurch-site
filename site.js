@@ -34,13 +34,14 @@ function wireWaitlist(f, msgId, btnId){
     var d = {}; Array.prototype.forEach.call(f.elements, function(el){ if (el.name) d[el.name] = el.type === "checkbox" ? el.checked : el.value.trim(); });
     if (!d.name || !d.email) { say("Please fill in your name and email.", true); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { say("That email address doesn't look right. Please check it.", true); return; }
-    d.ms = Date.now() - opened;
+    d.ms = Date.now() - opened; d.source = leadSource();
     btn.disabled = true; say("Sending...");
     fetch("/api/waitlist", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(d) })
       .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { ok: r.ok, j: j }; }); })
       .then(function(res){
         if (res.ok) {
-          track("sign_up", { method: "tester_waitlist" });
+          track("sign_up", { method: "tester_waitlist", source: leadSource() });
+          try { if (typeof fbq === "function") fbq("track", "Lead"); } catch (e) {}
           btn.disabled = false;
           f.innerHTML = '<h3 class="wl-thanks">Thank you! I\'ll email you your setup link personally, usually within a day.</h3>'; f.scrollIntoView({ block: "center" }); return;
         }
@@ -52,3 +53,20 @@ function wireWaitlist(f, msgId, btnId){
 }
 wireWaitlist(document.getElementById("wl-form"), "wl-msg", "wl-send");
 wireWaitlist(document.getElementById("wl-quick"), "ql-msg", "ql-send");
+
+/* Where did this visitor come from? Keep the UTM tags from the link for this visit, and send them with the sign-up. */
+var SRC_KEY = "mdc_src";
+(function(){
+  try {
+    var q = new URLSearchParams(location.search), keep = [];
+    ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){ var v = q.get(k); if (v) keep.push(k + "=" + v.slice(0,40)); });
+    if (keep.length) sessionStorage.setItem(SRC_KEY, keep.join("&"));
+  } catch (e) {}
+})();
+function leadSource(){ try { return sessionStorage.getItem(SRC_KEY) || ""; } catch (e) { return ""; } }
+/* Meta (Facebook) pixel. Sends page views and a Lead event when someone signs up; never names or emails. Switched on by setting the ID below. */
+var META_PIXEL_ID = "";
+if (META_PIXEL_ID) {
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+  fbq("init", META_PIXEL_ID); fbq("track", "PageView");
+}
