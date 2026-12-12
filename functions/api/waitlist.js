@@ -10,7 +10,7 @@ let columnsReady = false;
 async function addColumns(db) {
   if (columnsReady) return;
   const cols = await db.prepare('PRAGMA table_info(waitlist)').all();
-  for (const c of ['school_day', 'intro']) {
+  for (const c of ['school_day', 'intro', 'source']) {
     if (!(cols.results || []).some((x) => x.name === c)) {
       try { await db.prepare(`ALTER TABLE waitlist ADD COLUMN ${c} TEXT`).run(); } catch { /* added by another request */ }
     }
@@ -45,6 +45,8 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (d.more) return saveIntro({ d, env, waitUntil });
 
   const name = clean(d.name, 100), email = clean(d.email, 200).toLowerCase(), kids = clean(d.kids, 300), schoolDay = clean(d.school_day, 500);
+  // Where they came from (UTM tags from the ad or post link). Short text only, never anything typed by the person.
+  const source = clean(d.source, 200);
   const updates = 1; // tester families agree to hear from us while testing
   const hopes = String(d.hopes || '').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 1500);
   if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ error: "Please fill in your name and a valid email." }, 400);
@@ -60,7 +62,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
     await env.WAITLIST.prepare('UPDATE waitlist SET name = ?, kids = ?, hopes = ?, updates = ?, school_day = ? WHERE id = ?').bind(name, kids, hopes, updates, schoolDay, dup.id).run();
     return json({ ok: true, id: dup.id });
   }
-  await env.WAITLIST.prepare('INSERT INTO waitlist (name, email, kids, hopes, updates, school_day) VALUES (?, ?, ?, ?, ?, ?)').bind(name, email, kids, hopes, updates, schoolDay).run();
+  await env.WAITLIST.prepare('INSERT INTO waitlist (name, email, kids, hopes, updates, school_day, source) VALUES (?, ?, ?, ?, ?, ?, ?)').bind(name, email, kids, hopes, updates, schoolDay, source).run();
   const newRow = await env.WAITLIST.prepare('SELECT id FROM waitlist WHERE email = ?').bind(email).first();
 
   // Email to Darwin for each new sign-up, sent through Resend. Needs the secret RESEND_API_KEY
