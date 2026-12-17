@@ -159,3 +159,6 @@ figure{margin:0}figcaption{font-family:var(--serif);font-style:italic;color:var(
 .wl-opt .wl-row.wl-three{grid-template-columns:1fr}
 #quick{scroll-margin-top:70px}
 .wl-hint{display:block;font-weight:400;font-size:.82rem;color:var(--muted)}
+#print .feat{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){#print .feat{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){#print .feat{grid-template-columns:1fr}}
